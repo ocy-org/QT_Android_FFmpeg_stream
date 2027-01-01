@@ -73,8 +73,8 @@
 ### 5. 线程安全纪律
 
 - 所有跨线程请求用 **atomic 标志**（exchange(false) 一次性消费语义）；
-- QString 等非原子类型**只允许 GUI 线程写**（VideoPlayer 的 state 即典型修复案例）；
-- 释放顺序铁律：muxer stop()（moov 落盘）→ delete → fclose；推流 trailer → avio_close → free。顺序颠倒 = 文件打不开/连接悬挂。
+- QString 等非原子类型**只允许 GUI 线程写**；
+- 释放顺序铁律：muxer stop()（moov 落盘）→ delete → fclose；推流 trailer → avio_close → free。
 
 ## 文件清单
 
