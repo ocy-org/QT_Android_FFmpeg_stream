@@ -164,7 +164,8 @@
 
 FFmpeg编译：
 
-    #!/bin/bash
+```bash
+#!/bin/bash
 set -e
 
 FFMPEG_VER=6.1.1
@@ -222,6 +223,7 @@ mkdir -p ffmpeg_install/android/libs/arm64-v8a
 cp ./ffmpeg-6.1.1/out/arm64-v8a/lib/*.so ffmpeg_install/android/libs/arm64-v8a/
 echo "=========================================="
 echo "头文件及so库目录：ffmpeg_install"
+```
 
 推流服务器（可选，MediaMTX 示例）：
 
