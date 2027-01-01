@@ -162,6 +162,67 @@
     # Qt Creator 直接构建部署 Android APK；或命令行：
     qmake && make && make install APK
 
+FFmpeg编译：
+
+    #!/bin/bash
+set -e
+
+FFMPEG_VER=6.1.1
+NDK=${ANDROID_NDK_ROOT:-$HOME/Android/Sdk/ndk/27.2.12479018}
+API=24
+ARCH=aarch64
+
+# NDK 里确认实际的 clang 文件名
+ls $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/ | grep aarch64
+
+TOOLCHAIN=$NDK/toolchains/llvm/prebuilt/linux-x86_64
+
+# 下载源码
+wget -c https://ffmpeg.org/releases/ffmpeg-$FFMPEG_VER.tar.xz
+rm -rf ffmpeg-$FFMPEG_VER
+tar xf ffmpeg-$FFMPEG_VER.tar.xz
+cd ffmpeg-$FFMPEG_VER
+
+export PKG_CONFIG_PATH=""
+export CC=$TOOLCHAIN/bin/aarch64-linux-android$API-clang
+export CXX=$TOOLCHAIN/bin/aarch64-linux-android$API-clang++
+export SYSROOT=$TOOLCHAIN/sysroot
+
+./configure \
+  --prefix=$(pwd)/out/arm64-v8a \
+  --target-os=android \
+  --arch=$ARCH \
+  --cpu=armv8-a \
+  --enable-cross-compile \
+  --sysroot=$SYSROOT \
+  --cc=$CC \
+  --cxx=$CXX \
+  --enable-shared --disable-static \
+  --disable-programs --disable-doc --disable-debug \
+  --disable-everything \
+  --enable-network \
+  --enable-protocol=file,tcp,udp,rtp,rtsp,rtmp,rtmps,http,https \
+  --enable-demuxer=rtsp,h264,hevc,mpegts,flv,live_flv,mov \
+  --enable-muxer=rtsp,rtp,flv,mp4 \
+  --enable-filter=scale,format \
+  --enable-decoder=h264,hevc,aac \
+  --enable-parser=h264,hevc,aac \
+  --enable-swscale \
+  --enable-small
+
+make -j$(nproc)
+make install STRIP=$TOOLCHAIN/bin/llvm-strip
+
+echo "=========================================="
+echo "编译完成！"
+cd -
+mkdir -p ffmpeg_install
+cp -rf ./ffmpeg-6.1.1/out/arm64-v8a/include ffmpeg_install/
+mkdir -p ffmpeg_install/android/libs/arm64-v8a
+cp ./ffmpeg-6.1.1/out/arm64-v8a/lib/*.so ffmpeg_install/android/libs/arm64-v8a/
+echo "=========================================="
+echo "头文件及so库目录：ffmpeg_install"
+
 推流服务器（可选，MediaMTX 示例）：
 
     # mediamtx.yml 中启用：
