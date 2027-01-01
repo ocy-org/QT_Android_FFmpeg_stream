@@ -3,10 +3,10 @@
 基于 **Qt 6 / QML + Android NDK** 的记录仪应用，实现 1080p30 硬编码环形录像、60 秒自动分段、锁定段（event）保护、RTSP/RTMP 实时推流，以及纯 FFmpeg 本地回放。全程零拷贝架构，分段"秒切"，UI 永不因录像/推流故障卡死。
 
 ## 功能图
-<img width="1080" height="2280" alt="8f5580eaa64c6020a8828381b8534941" src="https://github.com/user-attachments/assets/bacd00de-265d-44a3-afc7-999e53cfae32" />
-<img width="1080" height="2280" alt="ba266e5890ed588e3fe3bbd73657044b" src="https://github.com/user-attachments/assets/ccc37b1c-9158-438b-810f-71a8df6398ad" />
-<img width="1080" height="2280" alt="5f4daf9d4b9310a9981bd81d7c26f849" src="https://github.com/user-attachments/assets/4b404013-7612-4209-a287-ccb1b72ca53f" />
-<img width="1080" height="2280" alt="823b67bf67a1eb8eb979c158c5cb8217" src="https://github.com/user-attachments/assets/1bc9a9af-9ddf-48df-aed5-2382503b54a3" />
+<img width="1080" height="2280" alt="9a56ad27c3f735fb3206bd94a04a41a3" src="https://github.com/user-attachments/assets/e86743bd-7507-46e9-8225-f58663e65bc9" />
+<img width="1080" height="2280" alt="99f4317b8bdad37caf5a17416c8c2691" src="https://github.com/user-attachments/assets/10d86214-ef4b-48cc-8052-ab1d87f910af" />
+<img width="1080" height="2280" alt="ccd3c995c21667cb9737ac3616d12265" src="https://github.com/user-attachments/assets/4f67bdfb-7502-43a7-8d03-1b51d276735c" />
+
 
 ## 目录
 
