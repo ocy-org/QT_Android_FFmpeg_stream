@@ -79,8 +79,13 @@
 ## 文件清单
 
     ├── main.cpp                    应用装配：目录初始化、组件创建、QML 注入、权限申请
-    ├── config.h                    编译期常量（分辨率/码率/GOP/分段时长/水位线）
+    ├── 3rdparty/ffmpeg/include     ffmpeg头文件
+    ├── android/
+    │   ├── libs/arm64-v8a          ffmpeg的so文件（libavformat/avcodec/swscale/libavutil）
+    │   ├── AndroidManifest.xml     安卓权限配置文件
+    │   ├── build.gradle            模块级 Gradle 构建脚本，可在这里添加 Android 平台的第三方库依赖
     ├── engine/
+    │   ├── config.h                编译期常量（分辨率/码率/GOP/分段时长/水位线）
     │   ├── RecordingEngine.h/.cpp  核心状态机：start/stop/锁档/drain 线程/看门狗
     │   ├── CameraController.h      NDK camera2：枚举/开流/会话降级/预览 YUV→RGB
     │   ├── VideoEncoder.h          MediaCodec 硬编：输入 Surface、request-sync
@@ -92,7 +97,7 @@
     │   ├── PlaybackController.h    回放列表（normal+event 合并、时间倒序）
     │   ├── RtspPublisher.h         FFmpeg 推流（RTSP TCP / RTMP FLV）
     │   └── VideoPlayer.h           FFmpeg 软解播放器（时钟 pacing/seek/旋转/EOF）
-    └── qml/Main.qml                三页签 UI：录像页/回放页/设置页
+    └── Main.qml                    三页签 UI：录像页/回放页/设置页
 
 ## 数据流
 
@@ -155,7 +160,7 @@
 
 依赖：
 
-    Qt 6.5+（Android kit）+ Android NDK + FFmpeg（libavformat/avcodec/swscale/libavutil）
+    Qt 6.8（Android kit）+ Android NDK + FFmpeg（libavformat/avcodec/swscale/libavutil）
 
 构建：
 
@@ -224,6 +229,7 @@ cp ./ffmpeg-6.1.1/out/arm64-v8a/lib/*.so ffmpeg_install/android/libs/arm64-v8a/
 echo "=========================================="
 echo "头文件及so库目录：ffmpeg_install"
 ```
+编解码关注--enable-protocol、--enable-demuxer、--enable-muxer这3个配置参数
 
 推流服务器（可选，MediaMTX 示例）：
 
