@@ -346,4 +346,9 @@ echo "头文件及so库目录：ffmpeg_install"
 
 ---
 
+# 与被项目相关的应用工具
+## RTSP/RTMP流媒体服务器和推流端
+见https://github.com/ocy-org/FFmpeg-rtsprtmp
+
+
 *StreamRec v0.1 · Qt6 / QML · Android NDK camera2 / MediaCodec / MediaMuxer · FFmpeg*
