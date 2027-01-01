@@ -1,6 +1,6 @@
-# StreamRec v0.1 —— Android 行车记录仪应用
+# StreamRec v0.1 —— Android 记录仪
 
-基于 **Qt 6 / QML + Android NDK** 的行车记录仪应用，实现 1080p30 硬编码环形录像、60 秒自动分段、锁定段（event）保护、RTSP/RTMP 实时推流，以及纯 FFmpeg 本地回放。全程零拷贝架构，分段"秒切"，UI 永不因录像/推流故障卡死。
+基于 **Qt 6 / QML + Android NDK** 的记录仪应用，实现 1080p30 硬编码环形录像、60 秒自动分段、锁定段（event）保护、RTSP/RTMP 实时推流，以及纯 FFmpeg 本地回放。全程零拷贝架构，分段"秒切"，UI 永不因录像/推流故障卡死。
 
 ## 目录
 
