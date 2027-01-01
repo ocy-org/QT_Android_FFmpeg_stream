@@ -42,7 +42,7 @@
     ├─ PlaybackController ──────────── 回放列表（合并两目录）
     └─ VideoPlayer ─────────────────── FFmpeg 软解 + QQuickPaintedItem 渲染
 
-## 核心设计亮点
+## 核心设计
 
 ### 1. 零拷贝录像链路
 相机 HAL → 编码器输入 Surface（VPU 内部传递，CPU 不碰像素）→ 编码 NALU → muxer 落盘 + 推流 feed 双路消费。1080p30 全程无 CPU 像素拷贝。
