@@ -115,6 +115,7 @@
                             │                        └─(锁档) rename ▶ records/event/event_*.mp4
                             └─feed─▶ RtspPublisher ─▶ MediaMTX (RTSP:8554 / RTMP:1935)
 #### 详细流程
+    一次采集、两路分叉：摄像头每采一帧，HAL 同时写进两个输出目标——一路进编码器 Surface（往下走编码→录像→推流），一路进 ImageReader（往下走预览显示）。下面按"打开→预览→推流"串成完整闭环，并标出每步跑在哪个线程。
 ```
                     ┌─────────────────────────┐
                     │   ① 编码器先行 (MediaCodec) │  先建 H.264 硬编
