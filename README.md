@@ -114,7 +114,38 @@
                             │                        ├─▶ SegmentMuxer ─▶ records/normal/rec_*.mp4
                             │                        └─(锁档) rename ▶ records/event/event_*.mp4
                             └─feed─▶ RtspPublisher ─▶ MediaMTX (RTSP:8554 / RTMP:1935)
-
+#### 详细流程
+```
+                    ┌─────────────────────────┐
+                    │   ① 编码器先行 (MediaCodec) │  先建 H.264 硬编
+                    │   暴露一个输入 Surface      │  给相机当写入目标
+                    └────────────┬────────────┘
+                                 │ Surface(零拷贝)
+                                 ▼
+   ┌──────────────────────────────────────────────────┐
+   │        ② 打开摄像头 (NDK camera2)                    │
+   │  ACameraManager 枚举后置 → openCamera → createSession │
+   │  把「编码器Surface + 预览Surface」设为两路输出          │
+   └───────────┬──────────────────────┬───────────────┘
+        RECORD 路(进编码)         PREVIEW 路(不进编码)
+               │                      │
+               ▼                      ▼
+   ┌───────────────────┐   ┌────────────────────────┐
+   │ ③ 硬件编码          │   │ ④ 预览显示 (Qt 图像管线)   │
+   │  Surface 直入 VPU   │   │  ImageReader 取最新帧     │
+   │  H.264 码流 + csd   │   │  → YUV转RGB → 旋转 → QML  │
+   └─────────┬─────────┘   └────────────────────────┘
+             │  编码帧
+        ┌────┴─────────────────┐
+        ▼                      ▼
+ ┌──────────────┐     ┌────────────────────────────┐
+ │ ⑤ 录像落盘     │     │ ⑥ 推流 (FFmpeg libavformat)   │
+ │ NdkMediaMuxer │     │  非阻塞队列 → RTSP/RTMP        │
+ │ 分段写 MP4     │     │  90kHz时基 / IDR标关键帧        │
+ └──────────────┘     └────────────────────────────┘
+                                 │
+                          MediaMTX / RTMP服务器
+```
 ### 回放
 
     PlaybackController.list() ─▶ QML ListView（深色选中高亮、🔒锁定标识）
